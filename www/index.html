@@ -1,205 +1,110 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#f6f8f5">
-<title>Kashi Laundry</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f5f7f4;color:#18251f;font-family:Arial,sans-serif}
-header{padding:23px 20px 18px;background:#123e32;color:white;border-radius:0 0 25px 25px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:21px;font-weight:800}
-.tag{font-size:11px;opacity:.75;margin-top:5px}
-.location{font-size:12px;background:#ffffff20;padding:9px;border-radius:20px}
-main{padding:18px 16px 95px;max-width:600px;margin:auto}
-h2{font-size:19px;margin:17px 0 12px}
-.hero{background:#dceee3;border-radius:18px;padding:20px;margin-top:17px}
-.hero h2{font-size:24px;line-height:1.25;margin:0 0 9px}
-.hero p{font-size:13px;color:#506b5b;line-height:1.5}
-.pill{background:#fff;padding:8px 12px;border-radius:20px;display:inline-block;font-size:11px;color:#236447}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
-.service{background:white;border:1px solid #e6eae5;border-radius:15px;padding:15px;text-align:left;cursor:pointer;color:#17251e}
-.service.active{border:2px solid #16805a;background:#edf8f0}
-.emoji{font-size:29px}
-.service strong{display:block;margin:9px 0 5px;font-size:14px}
-.small{font-size:11px;color:#758078}
-.price{font-weight:bold;color:#14744c;margin-top:9px}
-.card{background:white;border:1px solid #e8ece8;padding:16px;border-radius:16px;margin-top:12px}
-label{display:block;font-size:12px;font-weight:bold;margin:13px 0 7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #dce2dc;border-radius:10px;background:#fafcf9;font-size:14px;color:#18251f;outline:none}
-input:focus,textarea:focus,select:focus{border-color:#16805a}
-button{border:0;cursor:pointer}
-.primary{width:100%;background:#13764f;color:white;padding:16px;border-radius:12px;font-weight:bold;font-size:15px;margin-top:15px}
-.secondary{background:#e7f2ea;color:#16603f;padding:12px;border-radius:10px;font-weight:bold}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.total{font-size:23px;font-weight:800;color:#13764f}
-.order{border:1px solid #e8ece8;background:white;padding:14px;border-radius:13px;margin-top:10px;font-size:13px}
-.status{background:#e4f4e8;color:#13764f;padding:5px 9px;border-radius:20px;font-size:10px}
-nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e8ece8;display:flex;justify-content:space-around;padding:12px 5px calc(12px + env(safe-area-inset-bottom));z-index:5}
-nav button{background:none;color:#65746b;font-size:11px}
-nav button.active{color:#13764f;font-weight:bold}
-nav span{display:block;font-size:20px;margin-bottom:4px}
-.hidden{display:none}
-.muted{color:#758078;font-size:12px;line-height:1.6}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123e32">
+  <meta name="description" content="Book laundry pickup and delivery in Varanasi with Kashi Laundry.">
+  <title>Kashi Laundry</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
- <div class="top">
-  <div><div class="logo">KASHI LAUNDRY</div>
-  <div class="tag">Fresh clothes. Happy life.</div></div>
-  <div class="location">📍 Varanasi</div>
- </div>
-</header>
-<main>
-<section id="home">
- <div class="hero">
-  <span class="pill">YOUR LOCAL LAUNDRY PARTNER</span>
-  <h2>Laundry day?<br>We've got you.</h2>
-  <p>Schedule a pickup and let us take care of your clothes.</p>
-  <button class="secondary" onclick="document.getElementById('services').scrollIntoView({behavior:'smooth'})">Explore services ↓</button>
- </div>
- <h2 id="services">Our services</h2>
- <div class="grid">
-  <button class="service active" data-name="Wash & Fold" data-price="79" onclick="choose(this)">
-   <div class="emoji">🧺</div><strong>Wash & Fold</strong>
-   <div class="small">Everyday laundry</div><div class="price">₹79/kg</div>
-  </button>
-  <button class="service" data-name="Wash & Iron" data-price="119" onclick="choose(this)">
-   <div class="emoji">👕</div><strong>Wash & Iron</strong>
-   <div class="small">Freshly pressed</div><div class="price">₹119/kg</div>
-  </button>
-  <button class="service" data-name="Dry Cleaning" data-price="149" onclick="choose(this)">
-   <div class="emoji">✨</div><strong>Dry Cleaning</strong>
-   <div class="small">Special garments</div><div class="price">₹149/item</div>
-  </button>
-  <button class="service" data-name="Iron Only" data-price="15" onclick="choose(this)">
-   <div class="emoji">♨️</div><strong>Iron Only</strong>
-   <div class="small">Neat and crisp</div><div class="price">₹15/item</div>
-  </button>
- </div>
- <h2>Book a pickup</h2>
- <div class="card">
-  <label>Selected service</label>
-  <div id="selected" style="font-weight:bold">Wash & Fold</div>
-  <label>Quantity (kg/items)</label>
-  <input id="qty" type="number" value="3" min="1" max="100" oninput="calculate()">
-  <label>Pickup date</label>
-  <input id="date" type="date">
-  <label>Pickup time</label>
-  <select id="time">
-   <option>9 AM - 12 PM</option>
-   <option>12 PM - 3 PM</option>
-   <option>3 PM - 6 PM</option>
-   <option>6 PM - 9 PM</option>
-  </select>
-  <label>Customer name</label>
-  <input id="customer" placeholder="Your full name">
-  <label>Mobile number</label>
-  <input id="phone" type="tel" maxlength="10" placeholder="10-digit mobile number">
-  <label>Pickup address in Varanasi</label>
-  <textarea id="address" rows="3" placeholder="House, street, area and landmark"></textarea>
-  <label>Special instructions</label>
-  <input id="notes" placeholder="Optional instructions">
-  <div class="row" style="margin-top:18px">
-   <span class="muted">Estimated amount</span>
-   <span class="total" id="total">₹237</span>
-  </div>
-  <button class="primary" onclick="placeOrder()">Place demo order →</button>
-  <p class="muted">Demo pricing only. No payment or real pickup is arranged.</p>
- </div>
-</section>
-<section id="orders" class="hidden">
- <h2>My orders</h2>
- <p class="muted">Your locally saved demo bookings.</p>
- <div id="orderList"></div>
-</section>
-<section id="profile" class="hidden">
- <h2>My profile</h2>
- <div class="card">
-  <div class="emoji">👤</div>
-  <h3>Kashi Laundry Customer</h3>
-  <p class="muted">Demo application · Varanasi</p>
-  <p class="muted">Bookings are stored locally on this device.</p>
-  <button class="secondary" onclick="clearOrders()">Clear demo order history</button>
- </div>
-</section>
-</main>
-<nav>
- <button class="active" onclick="tab('home',this)"><span>⌂</span>Home</button>
- <button onclick="tab('orders',this)"><span>📦</span>Orders</button>
- <button onclick="tab('profile',this)"><span>👤</span>Profile</button>
-</nav>
-<script>
-let service="Wash & Fold",price=79;
-const $=id=>document.getElementById(id);
-function choose(el){
- document.querySelectorAll('.service').forEach(x=>x.classList.remove('active'));
- el.classList.add('active');
- service=el.dataset.name;
- price=Number(el.dataset.price);
- $('selected').textContent=service;
- calculate();
-}
-function calculate(){
- let q=Math.max(1,Number($('qty').value)||1);
- $('total').textContent='₹'+(q*price);
-}
-function tab(name,el){
- ['home','orders','profile'].forEach(x=>$(x).classList.toggle('hidden',x!==name));
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- el.classList.add('active');
- if(name==='orders')renderOrders();
-}
-function getOrders(){
- try{return JSON.parse(localStorage.getItem('kashiOrders')||'[]')}catch(e){return []}
-}
-function placeOrder(){
- let name=$('customer').value.trim(),phone=$('phone').value.trim(),address=$('address').value.trim();
- if(!name||!/^[6-9]\d{9}$/.test(phone)||!address){
-  alert('Please enter your name, valid mobile number and pickup address.');
-  return;
- }
- let date=$('date').value;
- if(!date){alert('Please select a pickup date.');return}
- let q=Math.max(1,Number($('qty').value)||1);
- let order={
-  id:'KL'+Date.now().toString().slice(-7),
-  name,phone,address,service,quantity:q,
-  date,time:$('time').value,
-  amount:q*price,notes:$('notes').value,
-  status:'Demo booking'
- };
- let orders=getOrders();
- orders.unshift(order);
- localStorage.setItem('kashiOrders',JSON.stringify(orders));
- alert('Demo order saved successfully! Order ID: '+order.id);
- tab('orders',document.querySelectorAll('nav button')[1]);
-}
-function renderOrders(){
- let orders=getOrders();
- $('orderList').innerHTML=orders.length?orders.map(o=>`
- <div class="order">
-  <div class="row"><b>${o.service}</b><span class="status">${o.status}</span></div>
-  <p class="muted">Order ${o.id}</p>
-  <p>${o.quantity} × ₹${o.amount/o.quantity} = <b>₹${o.amount}</b></p>
-  <p class="muted">${o.date} · ${o.time}</p>
-  <p class="muted">${o.address}</p>
- </div>`).join(''):'<div class="card muted">No bookings yet. Book your first laundry pickup!</div>';
-}
-function clearOrders(){
- if(confirm('Delete all demo orders?')){
-  localStorage.removeItem('kashiOrders');renderOrders();
- }
-}
-let d=new Date();
-d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
-$('date').min=d.toISOString().slice(0,10);
-$('date').value=d.toISOString().slice(0,10);
-calculate();
-</script>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">KL</div>
+      <div><div class="brand-name">KASHI LAUNDRY</div><div class="brand-tagline">Fresh clothes. Happy life.</div></div>
+    </div>
+    <div class="location-pill">📍 Varanasi</div>
+  </header>
+
+  <main>
+    <section id="screen-home" class="screen active">
+      <section class="hero">
+        <span class="eyebrow">YOUR LOCAL LAUNDRY PARTNER</span>
+        <h1>Laundry day?<br>We've got you.</h1>
+        <p>Book a pickup from your home. We’ll coordinate your laundry request directly.</p>
+        <button class="button button-light" id="explore-services">Explore services <span>↓</span></button>
+      </section>
+
+      <div class="section-heading" id="services-heading">
+        <div><span class="eyebrow dark">CLEAN MADE SIMPLE</span><h2>Our services</h2></div>
+        <span class="subtle">Varanasi</span>
+      </div>
+      <div class="service-grid" id="service-grid">
+        <button class="service-card selected" data-service="wash-fold">
+          <span class="service-icon">🧺</span><strong>Wash &amp; Fold</strong>
+          <span class="service-description">Everyday laundry</span><span class="service-price">₹79/kg</span>
+        </button>
+        <button class="service-card" data-service="wash-iron">
+          <span class="service-icon">👕</span><strong>Wash &amp; Iron</strong>
+          <span class="service-description">Freshly pressed</span><span class="service-price">₹119/kg</span>
+        </button>
+        <button class="service-card" data-service="dry-clean">
+          <span class="service-icon">✨</span><strong>Dry Cleaning</strong>
+          <span class="service-description">Special garments</span><span class="service-price">₹149/item</span>
+        </button>
+        <button class="service-card" data-service="iron-only">
+          <span class="service-icon">♨️</span><strong>Iron Only</strong>
+          <span class="service-description">Neat and crisp</span><span class="service-price">₹15/item</span>
+        </button>
+      </div>
+
+      <section class="booking-card" id="booking">
+        <div class="section-heading compact">
+          <div><span class="eyebrow dark">LET'S GET STARTED</span><h2>Schedule a pickup</h2></div>
+          <span class="step-label">BOOKING</span>
+        </div>
+        <form id="booking-form" novalidate>
+          <div class="selected-service-row">
+            <div><span class="field-caption">Selected service</span><strong id="selected-service-name">Wash &amp; Fold</strong></div>
+            <span class="selected-service-price" id="selected-service-price">₹79 / kg</span>
+          </div>
+
+          <div class="form-grid">
+            <label class="field"><span id="quantity-label">Quantity (kg)</span><input id="quantity" name="quantity" type="number" inputmode="decimal" min="1" max="100" step="1" value="3" required></label>
+            <label class="field"><span>Pickup date</span><input id="pickup-date" name="pickupDate" type="date" required></label>
+          </div>
+          <label class="field"><span>Preferred pickup slot</span>
+            <select id="pickup-slot" name="pickupSlot">
+              <option>9 AM – 12 PM</option><option>12 PM – 3 PM</option><option>3 PM – 6 PM</option><option>6 PM – 9 PM</option>
+            </select>
+          </label>
+          <div class="divider"></div>
+          <label class="field"><span>Your name</span><input id="customer-name" name="name" autocomplete="name" maxlength="70" placeholder="Enter your full name" required></label>
+          <label class="field"><span>Mobile number</span><input id="customer-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="10-digit mobile number" required></label>
+          <label class="field"><span>Pickup address in Varanasi</span><textarea id="customer-address" name="address" rows="3" maxlength="350" autocomplete="street-address" placeholder="House, street, area and nearby landmark" required></textarea></label>
+          <label class="field"><span>Special instructions <em>Optional</em></span><input id="customer-notes" name="notes" maxlength="250" placeholder="Any care instructions?"></label>
+
+          <div class="estimate-row">
+            <div><span class="field-caption">Estimated service amount</span><span class="estimate-note">Final price to be confirmed by the business.</span></div>
+            <strong id="estimated-total">₹237</strong>
+          </div>
+          <button class="button button-primary full" type="submit">Continue to WhatsApp <span>→</span></button>
+          <p class="legal-note">This creates a booking request, not a confirmed order. No online payment is collected in this app.</p>
+          <p class="form-error" id="form-error" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <section id="screen-orders" class="screen">
+      <div class="page-intro"><span class="eyebrow dark">YOUR ACTIVITY</span><h1>My requests</h1><p>Booking requests saved on this device.</p></div>
+      <div id="orders-list" class="orders-list"></div>
+    </section>
+
+    <section id="screen-support" class="screen">
+      <div class="page-intro"><span class="eyebrow dark">WE'RE HERE TO HELP</span><h1>Support</h1><p>Talk to Kashi Laundry about services, pickup availability or an existing request.</p></div>
+      <div class="support-card"><div class="support-icon">💬</div><h2>Chat with us</h2><p>WhatsApp the Kashi Laundry team. We’ll respond when available.</p><a class="button button-primary full" id="support-whatsapp" href="https://wa.me/919628697359" target="_blank" rel="noopener">Open WhatsApp</a></div>
+      <div class="info-card"><strong>Service area</strong><p>Varanasi, Uttar Pradesh</p><strong>Business hours</strong><p>Pickup slots are requested, not guaranteed. Availability will be confirmed by the business.</p></div>
+      <p class="privacy-note">Your booking details are saved in this app’s local storage and are included in the WhatsApp message when you choose to send it. Do not enter payment credentials or sensitive personal information.</p>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-screen="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-screen="orders"><span>▣</span>My requests</button>
+    <button class="nav-item" data-screen="support"><span>☏</span>Support</button>
+  </nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>
