@@ -1,0 +1,9 @@
+
+{
+  "appId": "com.kashilaundry.app",
+  "appName": "Kashi Laundry",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
