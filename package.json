@@ -1,11 +1,10 @@
-
 {
-  "name": "kashi-laundry-app",
+  "name": "kashi-laundry-customer-app",
   "version": "1.0.0",
   "private": true,
-  "description": "Kashi Laundry Android application",
+  "description": "Kashi Laundry customer Android app for Varanasi",
   "scripts": {
-    "android:build": "npx cap sync android"
+    "build:android": "npx cap sync android"
   },
   "dependencies": {
     "@capacitor/core": "^8.0.0",
